@@ -52,7 +52,7 @@ Then run `/plugin`, open **Marketplaces**, select **layers-studio**, and turn **
 Every improvement is pushed here with a higher version number.
 
 - **Claude Code:** with auto-update on, updates arrive when a session starts. Otherwise `/plugin`, Marketplaces, layers-studio, **Update marketplace**.
-- **claude.ai:** if a skill looks out of date, open Customize, Plugins, and update or re-sync the layers-studio marketplace.
+- **claude.ai:** "Sync automatically" can take hours to notice a change. To get it now: Plugins, **Add**, **Manage marketplaces**, the **...** next to layers-studio, **Check for updates**. The plugin's Files tab shows the version you have ("Layers studio 1.1.1 · synced ...").
 
 ## Make it yours
 

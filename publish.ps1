@@ -52,3 +52,4 @@ if ($LASTEXITCODE -ne 0) { throw 'Commit failed.' }
 & $git -C $root push
 if ($LASTEXITCODE -ne 0) { throw "Push failed: v$new is committed here but not online. Sign in with: gh auth login, then gh auth setup-git (git must be on PATH), then git push." }
 "Published v$new"
+"claude.ai can take hours to notice. To pull it now: Plugins, Add, Manage marketplaces, ... next to layers-studio, Check for updates."
