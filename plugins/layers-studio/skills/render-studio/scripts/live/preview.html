@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Night 911 preview</title>
+<style>
+  html, body { margin: 0; background: #050506; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+</style>
+</head>
+<body>
+<canvas id="night"></canvas>
+<script type="module">
+  // the scene alone, without Seelen: ?f=0 front, ?f=1 rear, ?split=1 both side by side; ?t= jumps the clock
+  import { createNight, loadImage } from './scene.js';
+  const q = new URLSearchParams(location.search), cv = document.getElementById('night');
+  const im = await Promise.all(['front.webp', 'front_mask.png', 'rear.webp', 'rear_mask.png'].map(f => loadImage('img/' + f)));
+  const N = createNight(cv, [{ img: im[0], mask: im[1] }, { img: im[2], mask: im[3], rear: true }]);
+  globalThis.__night = N;
+  const t0 = performance.now(), jump = +(q.get('t') || 0);
+  let frames = 0; globalThis.__frames = () => frames;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const w = cv.width = innerWidth, h = cv.height = innerHeight;
+    const views = q.get('split') ? [{ x: 0, y: 0, w: w >> 1, h, frame: 0 }, { x: w >> 1, y: 0, w: w - (w >> 1), h, frame: 1 }] : [{ x: 0, y: 0, w, h, frame: +(q.get('f') || 0) }];
+    N.render(q.get('freeze') ? jump : jump + (now - t0) / 1000, views); frames++;
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+
