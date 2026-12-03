@@ -47,7 +47,7 @@ if ($Zips) {
 
 # 4. commit and push
 & $git -C $root add -A
-& $git -C $root commit -m "$Message (v$new)" -m 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+& $git -C $root commit -m "$Message ($new)" -m 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 if ($LASTEXITCODE -ne 0) { throw 'Commit failed.' }
 & $git -C $root push
 if ($LASTEXITCODE -ne 0) { throw "Push failed: v$new is committed here but not online. Sign in with: gh auth login, then gh auth setup-git (git must be on PATH), then git push." }

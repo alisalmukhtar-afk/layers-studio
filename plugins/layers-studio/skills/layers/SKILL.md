@@ -206,7 +206,7 @@ A change is done when you've seen it work where it matters: in storage, after a 
 
 - Publish to the same place where possible, then open the live version and check the core loop and the data once more.
 - Report plainly: what's new in the person's words, what you did differently from what they said and why, what isn't done or verified, how to roll back, and your honest opinion with what you'd do next.
-- Anything that runs all the time (widgets, live wallpapers, background helpers) gets its cost measured with the **windows-perf-audit** skill before it's called done. A setup that should reach another PC ships with the **machine-handoff** skill. Seelen UI widgets follow the **seelen-widgets** skill.
+- Anything that runs all the time (widgets, live wallpapers, background helpers) gets its cost measured before it's called done: on Windows with the **windows-perf-audit** skill (windows-kit plugin), elsewhere with the platform's own activity monitor. A setup that should reach another PC ships with the **machine-handoff** skill (windows-kit). Seelen UI widgets follow the **seelen-widgets** skill if it is installed. Skip any of these that are not installed.
 
 ## Standing preferences
 
