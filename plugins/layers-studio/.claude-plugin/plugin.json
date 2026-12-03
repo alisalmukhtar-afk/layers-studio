@@ -1,7 +1,7 @@
 {
     "description":  "Build things people love (layers), photoreal renders and live graphics (render-studio), reverse engineering apps to beat them, Windows performance audits, and moving a setup to another PC.",
     "name":  "layers-studio",
-    "version":  "1.0.1",
+    "version":  "1.0.2",
     "author":  {
                    "name":  "alisalmukhtar-afk",
                    "url":  "https://github.com/alisalmukhtar-afk"

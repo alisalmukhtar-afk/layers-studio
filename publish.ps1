@@ -5,7 +5,7 @@ param([Parameter(Mandatory)][string]$Message, [ValidateSet('patch', 'minor', 'ma
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $git = (Get-Command git -ErrorAction SilentlyContinue).Source
-if (-not $git) { $git = "$env:USERPROFILE\dev\tools\git\bin\git.exe" }
+if (-not $git) { $git = "$env:USERPROFILE\dev\tools\git\bin\git.exe"; $env:PATH = (Split-Path $git) + ';' + $env:PATH }
 $enc = New-Object Text.UTF8Encoding $false
 
 # 1. nothing personal goes public
@@ -41,5 +41,7 @@ if ($Zips) {
 # 4. commit and push
 & $git -C $root add -A
 & $git -C $root commit -m "$Message (v$new)" -m 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+if ($LASTEXITCODE -ne 0) { throw 'Commit failed.' }
 & $git -C $root push
+if ($LASTEXITCODE -ne 0) { throw "Push failed: v$new is committed here but not online. Sign in with: gh auth login, then gh auth setup-git (git must be on PATH), then git push." }
 "Published v$new"
