@@ -6,10 +6,16 @@
               },
     "plugins":  [
                     {
-                        "description":  "Build things people love (layers), photoreal renders and live graphics (render-studio), reverse engineering apps to beat them, Windows performance audits, and moving a setup to another PC.",
+                        "description":  "Build things people love (layers), photoreal renders (render-studio), reverse engineering apps to beat them, plus idea-forge, grill-me, to-spec, studio-crew, level-up, launch-lab and ui-ux-pro-max. Works in chat, Cowork and Claude Code on any OS.",
                         "name":  "layers-studio",
                         "source":  "./plugins/layers-studio",
-                        "version":  "1.0.2"
+                        "version":  "1.1.0"
+                    },
+                    {
+                        "name":  "windows-kit",
+                        "source":  "./plugins/windows-kit",
+                        "description":  "Windows only: measure and lighten what uses RAM, CPU and GPU (windows-perf-audit), and move a whole setup to another PC (machine-handoff).",
+                        "version":  "1.1.0"
                     }
                 ],
     "description":  "Layers Studio: Claude skills for building things people love and making graphics look real."

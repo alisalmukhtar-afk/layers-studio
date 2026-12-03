@@ -1,7 +1,7 @@
 # Publish an improvement: bumps the version (patch by default), refuses personal paths, commits and pushes.
 # Everyone who added this marketplace gets the new version on their next update.
 #   powershell -ExecutionPolicy Bypass -File publish.ps1 -Message "layers: sharper design pass" [-Bump minor]
-param([Parameter(Mandatory)][string]$Message, [ValidateSet('patch', 'minor', 'major')][string]$Bump = 'patch', [switch]$Zips)
+param([Parameter(Mandatory)][string]$Message, [ValidateSet('patch', 'minor', 'major')][string]$Bump = 'patch', [switch]$Zips, [switch]$All)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $git = (Get-Command git -ErrorAction SilentlyContinue).Source
@@ -17,14 +17,21 @@ foreach ($f in Get-ChildItem "$root\plugins" -Recurse -File -Include *.md, *.yml
 $pref = Get-Content "$root\plugins\layers-studio\skills\layers\references\preferences.md" -Raw
 if ($pref -notmatch '\(for example') { throw 'layers/references/preferences.md is not the blank template; personal taste belongs in the private my-preferences skill.' }
 
-# 2. bump the version in both manifests
-$pj = "$root\plugins\layers-studio\.claude-plugin\plugin.json"; $mj = "$root\.claude-plugin\marketplace.json"
-$p = Get-Content $pj -Raw | ConvertFrom-Json
-$v = [version]$p.version
-$new = switch ($Bump) { 'major' { "$($v.Major + 1).0.0" } 'minor' { "$($v.Major).$($v.Minor + 1).0" } default { "$($v.Major).$($v.Minor).$($v.Build + 1)" } }
-$p.version = $new; [IO.File]::WriteAllText($pj, ($p | ConvertTo-Json -Depth 5), $enc)
-$m = Get-Content $mj -Raw | ConvertFrom-Json
-$m.plugins[0].version = $new; [IO.File]::WriteAllText($mj, ($m | ConvertTo-Json -Depth 6), $enc)
+# 2. bump the version of every plugin whose files changed since the last commit (all of them with -All)
+$mj = "$root\.claude-plugin\marketplace.json"; $m = Get-Content $mj -Raw | ConvertFrom-Json
+$changed = (& $git -C $root status --porcelain) -join "`n"
+$bumped = @()
+foreach ($e in $m.plugins) {
+  $dir = $e.source.TrimStart('.', '/') -replace '/', '\'
+  if (-not $All -and $changed -notmatch [regex]::Escape($dir.Replace('\', '/'))) { continue }
+  $pj = Join-Path $root "$dir\.claude-plugin\plugin.json"; $p = Get-Content $pj -Raw | ConvertFrom-Json
+  $v = [version]$p.version
+  $new = switch ($Bump) { 'major' { "$($v.Major + 1).0.0" } 'minor' { "$($v.Major).$($v.Minor + 1).0" } default { "$($v.Major).$($v.Minor).$($v.Build + 1)" } }
+  $p.version = $new; [IO.File]::WriteAllText($pj, ($p | ConvertTo-Json -Depth 5), $enc)
+  $e.version = $new; $bumped += "$($e.name) $new"
+}
+[IO.File]::WriteAllText($mj, ($m | ConvertTo-Json -Depth 6), $enc)
+$new = if ($bumped) { $bumped -join ', ' } else { 'no plugin changes' }
 
 # 3. optional zips for people without GitHub (dist\ is not committed)
 if ($Zips) {

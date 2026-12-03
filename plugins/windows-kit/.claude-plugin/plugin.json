@@ -1,0 +1,10 @@
+{
+    "homepage":  "https://github.com/alisalmukhtar-afk/layers-studio",
+    "author":  {
+                   "name":  "alisalmukhtar-afk",
+                   "url":  "https://github.com/alisalmukhtar-afk"
+               },
+    "description":  "Windows only: measure and lighten what uses RAM, CPU and GPU (windows-perf-audit), and move a whole setup to another PC (machine-handoff).",
+    "name":  "windows-kit",
+    "version":  "1.1.0"
+}
