@@ -36,8 +36,8 @@ Add `-AgentReach` for Agent Reach (read the warning below first), or `-DryRun` t
 
 | What | Why not |
 | --- | --- |
-| **Superpowers** | Excellent, but it is a whole build process (brainstorm, plans, TDD, subagent per task) that overlaps layers and makes runs longer, which is the problem you have now. Running both makes them fight. |
-| **Ponytail** | Always on and tells Claude to write the least code possible. That fights layers, which aims for a finished product. Worth a look only for pure coding work with no design. |
+| **Superpowers** | Stronger than layers at pure coding discipline (plans, test-first, review), weaker at product and design. It is a whole second process that makes runs longer. layers now borrows its test-first and root-cause rules, and knows to hand it Build and Test if you ever install it for serious coding projects. |
+| **Ponytail** | Its code rules are good, and layers now includes them (reuse first, no extra dependencies, shortest diff). Its other half, building the smallest version of a vague request, fights layers' design work, so you don't need it on top. |
 | **claude-mem** | Records everything into a background database. Claude Code's own memory and CLAUDE.md files already cover this for you. |
 | **Blender MCP** | render-studio already drives Blender directly, without an add-on running inside Blender. |
 | **frontend-design** | Overlaps layers and ui-ux-pro-max. |

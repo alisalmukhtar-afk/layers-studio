@@ -74,6 +74,17 @@ The bar never drops on any route; what changes is how much you explore and write
 - Accessible: 4.5:1 contrast, 44 px targets, labels, reduced motion, colour never the only signal.
 - Iterate on screenshots, not documents: shoot at phone and desktop width, fix the worst three problems, shoot again, within the budget above.
 
+## Build essentials
+
+Layers decides *what* to build; the code that delivers it stays small. Ambitious product, lean code:
+
+- Reuse first: a helper or pattern already in the codebase, then the platform or standard library, then an installed dependency. Never add a dependency for a few lines.
+- No abstraction, option, config or "for later" code that the plan doesn't need. The shortest diff that fully delivers the feature, including the callers and tests it touches, wins.
+- Bugs: find the root cause before editing, check every caller of what you touch, and fix it once in the shared code. In a codebase that has tests, write a test that fails first, then make it pass.
+- Never cut validation, error handling that protects data, security or accessibility to save lines.
+
+**If Superpowers or Ponytail is installed**, don't run their process on top of this one. In a code repository, Superpowers' planning and test-first skills may run the Build and Test layers. Ponytail's code rules match the ones above, but its "smallest version of a vague request" never trims the product that Think, Deepen and Design chose.
+
 ## Test essentials
 
 A change is done when you've seen it work where it matters:
