@@ -14,3 +14,7 @@ MIT licence text, as it applies to those parts:
 > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Render credits: render-studio's case study uses "Porsche 911 with interior" by n.brizitskaya (Sketchfab, CC BY 4.0) and Poly Haven HDRIs (CC0).
+
+unslop (plugins/extras/skills/unslop) is from the pstack plugin by Lauren Tan, github.com/cursor/plugins, MIT License, Copyright (c) 2026 Lauren Tan. The same MIT terms quoted above apply.
+
+The egm, context7, hyperframes and claude-hud entries in the marketplace point to their authors' own repositories; nothing from them is copied here.

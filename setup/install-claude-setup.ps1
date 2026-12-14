@@ -35,29 +35,18 @@ Need node 'OpenJS.NodeJS.LTS'
 Need git 'Git.Git'
 
 # --- core: every PC ---------------------------------------------------------
-Step 'layers-studio + windows-kit (your own skills)' @(
+Step 'Your marketplace (layers-studio)' @(
   'claude plugin marketplace add alisalmukhtar-afk/layers-studio',
-  'claude plugin marketplace update layers-studio',
-  'claude plugin install layers-studio@layers-studio',
-  'claude plugin install windows-kit@layers-studio')
-Step 'Elephant-Goldfish (fresh-eyes spec reviews for big builds)' @(
-  'claude plugin marketplace add google/elephant-goldfish-model',
-  'claude plugin install egm@egm')
-Step 'Context7 (current docs for any library)' @(
-  'claude plugin marketplace add anthropics/claude-plugins-official',
-  'claude plugin install context7@claude-plugins-official')
-Step 'Claude HUD (shows context use and what Claude is doing)' @(
-  'claude plugin marketplace add jarrodwatts/claude-hud',
-  'claude plugin install claude-hud@claude-hud')
-Step 'unslop (/unslop strips AI tells from writing)' @(
-  'npx -y skills add https://github.com/cursor/plugins --skill unslop --agent claude-code -y')
+  'claude plugin marketplace update layers-studio')
+# Each of these comes from your marketplace, which points at the author's own repo.
+foreach ($p in 'layers-studio', 'windows-kit', 'extras', 'egm', 'context7', 'hud') {
+  Step "Plugin $p" @("claude plugin install $p@layers-studio")
+}
 
 # --- video: HTML-to-video and editing your own footage -----------------------
 if ($Video) {
   Need ffmpeg 'Gyan.FFmpeg'
-  Step 'HyperFrames (make videos and animations from HTML)' @(
-    'claude plugin marketplace add heygen-com/hyperframes',
-    'claude plugin install hyperframes@hyperframes')
+  Step 'HyperFrames (make videos and animations from HTML)' @('claude plugin install hyperframes@layers-studio')
   Step 'ffmpeg-skill (cut, caption and export your own footage)' @('npx -y ffmpeg-skill setup')
 }
 
@@ -72,4 +61,4 @@ if ($AgentReach) {
 
 Write-Host "`n== Summary" -ForegroundColor Cyan
 $results | ForEach-Object { Write-Host "   $_" }
-Write-Host "`nNext: open Claude Code, run /hud once to turn the HUD on, then start a new session." -ForegroundColor Yellow
+Write-Host "`nNext: open Claude Code, run /hud once (or /hud:hud) to turn the HUD on, then start a new session." -ForegroundColor Yellow

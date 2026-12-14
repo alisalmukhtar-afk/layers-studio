@@ -1,22 +1,65 @@
 {
-    "name":  "layers-studio",
-    "owner":  {
-                  "name":  "alisalmukhtar-afk",
-                  "url":  "https://github.com/alisalmukhtar-afk"
-              },
-    "plugins":  [
-                    {
-                        "description":  "Build things people love (layers), photoreal renders (render-studio), reverse engineering apps to beat them, plus idea-forge, grill-me, to-spec, studio-crew, level-up, launch-lab and ui-ux-pro-max. Works in chat, Cowork and Claude Code on any OS.",
-                        "name":  "layers-studio",
-                        "source":  "./plugins/layers-studio",
-                        "version":  "1.2.0"
-                    },
-                    {
-                        "name":  "windows-kit",
-                        "source":  "./plugins/windows-kit",
-                        "description":  "Windows only: measure and lighten what uses RAM, CPU and GPU (windows-perf-audit), and move a whole setup to another PC (machine-handoff).",
-                        "version":  "1.1.0"
-                    }
-                ],
-    "description":  "Layers Studio: Claude skills for building things people love and making graphics look real."
+    "name": "layers-studio",
+    "owner": {
+        "name": "alisalmukhtar-afk",
+        "url": "https://github.com/alisalmukhtar-afk"
+    },
+    "plugins": [
+        {
+            "description": "Build things people love (layers), photoreal renders (render-studio), reverse engineering apps to beat them, plus idea-forge, grill-me, to-spec, studio-crew, level-up, launch-lab and ui-ux-pro-max. Works in chat, Cowork and Claude Code on any OS.",
+            "name": "layers-studio",
+            "source": "./plugins/layers-studio",
+            "version": "1.2.0"
+        },
+        {
+            "name": "windows-kit",
+            "source": "./plugins/windows-kit",
+            "description": "Windows only: measure and lighten what uses RAM, CPU and GPU (windows-perf-audit), and move a whole setup to another PC (machine-handoff).",
+            "version": "1.1.0"
+        },
+        {
+            "name": "extras",
+            "source": "./plugins/extras",
+            "version": "1.0.0",
+            "description": "Small extras: unslop (type /unslop to cut AI tells from any writing)."
+        },
+        {
+            "name": "egm",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/google/elephant-goldfish-model.git"
+            },
+            "description": "Elephant-Goldfish Model (Google open source, Apache 2.0): one agent drafts a spec, fresh agents review it without the chat's bias. For big builds.",
+            "homepage": "https://github.com/google/elephant-goldfish-model"
+        },
+        {
+            "name": "context7",
+            "source": {
+                "source": "git-subdir",
+                "url": "https://github.com/anthropics/claude-plugins-official.git",
+                "path": "external_plugins/context7"
+            },
+            "description": "Context7 (Upstash): up-to-date docs for any library, so code matches current versions.",
+            "homepage": "https://github.com/upstash/context7"
+        },
+        {
+            "name": "hyperframes",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/heygen-com/hyperframes.git"
+            },
+            "description": "HyperFrames (HeyGen, Apache 2.0): make and edit videos and animations from HTML. Rendering needs Node 22+ and ffmpeg on the PC.",
+            "homepage": "https://github.com/heygen-com/hyperframes"
+        },
+        {
+            "name": "hud",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/jarrodwatts/claude-hud.git"
+            },
+            "description": "Claude HUD (Claude Code only): a status line showing context use and what Claude is doing. Run /hud once.",
+            "homepage": "https://github.com/jarrodwatts/claude-hud"
+        }
+    ],
+    "description": "Layers Studio: Claude skills for building things people love and making graphics look real."
 }

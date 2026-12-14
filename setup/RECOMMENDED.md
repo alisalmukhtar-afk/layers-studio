@@ -10,8 +10,8 @@ Add `-AgentReach` for Agent Reach (read the warning below first), or `-DryRun` t
 
 ## Where things apply
 
-- **Account-wide (claude.ai, desktop, phone and Claude Code):** skills and plugins added under Customize on claude.ai. Your own layers-studio plugin and your private my-preferences skill already live there.
-- **One PC only:** anything installed inside Claude Code with `/plugin` or the script above, and any program it needs (Node, ffmpeg, Agent Reach). Run the script once on each PC you use Claude Code on.
+- **Account-wide (claude.ai, desktop, phone and Claude Code):** everything in the Install table except ffmpeg-skill is listed in this repo's marketplace, so it shows up wherever you added the layers-studio marketplace. In claude.ai: Customize, Plugins, Manage marketplaces, the ... next to layers-studio, Check for updates, then install egm, context7, hyperframes, extras (unslop) and hud.
+- **One PC only:** programs the skills run (Node, ffmpeg, ffmpeg-skill, Agent Reach). Claude HUD only shows up in Claude Code. Run the script once on each PC you use Claude Code on.
 
 ## Install
 
