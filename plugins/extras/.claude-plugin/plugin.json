@@ -1,0 +1,10 @@
+{
+    "name": "extras",
+    "version": "1.0.0",
+    "description": "Small extras: unslop (type /unslop to cut AI tells from any writing).",
+    "author": {
+        "name": "alisalmukhtar-afk",
+        "url": "https://github.com/alisalmukhtar-afk"
+    },
+    "homepage": "https://github.com/alisalmukhtar-afk/layers-studio"
+}

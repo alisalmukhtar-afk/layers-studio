@@ -26,6 +26,10 @@ Claude skills that make Claude build things properly and make graphics look real
 
 The skills point at each other: layers calls render-studio when a picture should look real and reverse-engineer when you want to beat an app. Also good with them: the UI Design Review plugin by UXKIN (github.com/uxkin/agent). Credits for adapted skills are in [NOTICES.md](NOTICES.md).
 
+## Recommended extras
+
+[setup/RECOMMENDED.md](setup/RECOMMENDED.md) lists the other Claude Code plugins and tools worth having (and the ones to skip), with a one-command Windows installer: `powershell -ExecutionPolicy Bypass -File setup\install-claude-setup.ps1 -Video`.
+
 ## Install once (Claude chat, desktop, Cowork)
 
 On a paid plan:
